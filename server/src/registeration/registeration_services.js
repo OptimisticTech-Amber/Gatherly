@@ -1,4 +1,4 @@
-import prisma from "../../config/database.js";
+import prisma from "../config/database.js";
 import { randomBytes } from "node:crypto";
 import { sendRegistrationConfirmation } from "../email/email_services.js";
 const optionTypes = ["DROPDOWN", "RADIO", "CHECKBOX"];

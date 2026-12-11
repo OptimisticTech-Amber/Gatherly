@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { Authenticate } from "../middleware/authenticate_middleware";
+import { Authenticate } from "../middleware/authenticate_middleware.js";
 import {
     getFieldsController,
     createFieldController,

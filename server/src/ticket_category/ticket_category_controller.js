@@ -3,7 +3,7 @@ import {
     createTicket,
     updateTicket,
     deleteTicket,
-} from "./ticket_category_service.js";
+} from "./ticket_category_services.js";
 
 import {
   createTicketSchema,

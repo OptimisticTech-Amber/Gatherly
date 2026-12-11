@@ -141,6 +141,24 @@ export const loginOrganization = async (data) => {
   };
 };
 
+export async function updateOrganizationProfile(organizationId, data) {
+  return prisma.organization.update({
+    where: {
+      id: organizationId,
+    },
+    data,
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      phone: true,
+      logo: true,
+      description: true,
+      createdAt: true,
+    },
+  });
+}
+
 // Logout
 export async function logoutSession(token) {
   await prisma.session.deleteMany({

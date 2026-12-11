@@ -11,7 +11,7 @@ import {
     updateLandingPageSchema,
     createSectionSchema,
     updateSectionSchema,
-    renderSectionSchema,
+    reorderSectionsSchema,
 } from "./landing_page_validation.js";
 
 const sendValidationError = (res,validation)=>{
@@ -23,7 +23,7 @@ const sendValidationError = (res,validation)=>{
 }
 
 // get the landing page of the event
-export const getlandingPageController = async (req,res)=>{
+export const getLandingPageController = async (req,res)=>{
     const page = await getlandingPage(req.params.eventId, req.user.organizationId);
 
     if(!page){

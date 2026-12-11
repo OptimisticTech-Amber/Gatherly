@@ -9,7 +9,7 @@ import {
   updateSectionController,
   deleteSectionController,
   reorderSectionsController,
-} from "./landing-page.controller.js";
+} from "./landing_page_controller.js";
 
 const router = Router();
 

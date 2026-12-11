@@ -5,9 +5,9 @@ import {
   getRegistrationById,
   cancelRegistration,
   exportRegistrations,
-} from "./registration.controller.js";
+} from "./registeration_controller.js";
 
-import Authenticate from "../../middleware/authenticate.js";
+import { Authenticate } from "../middleware/authenticate_middleware.js";
 const router = Router();
 
 // Public route: visitors do not need to log in.

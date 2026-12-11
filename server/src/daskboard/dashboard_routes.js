@@ -1,16 +1,16 @@
 
 import { Router } from "express";
 
-import { authenticate } from "../../middleware/authenticate.js";
+import { Authenticate } from "../middleware/authenticate_middleware.js";
 
 import {
   getOverview,
   getEventStats,
-} from "./dashboard.controller.js";
+} from "./dashboard_controller.js";
 
 const router = Router();
 
-router.use(authenticate);
+router.use(Authenticate);
 
 router.get("/overview", getOverview);
 

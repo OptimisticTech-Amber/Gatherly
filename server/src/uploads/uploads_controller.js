@@ -1,5 +1,5 @@
 
-import { uploadImage } from "./upload.service.js";
+import { uploadImage } from "./uploads_services.js";
 
 export const uploadImageController = async (req, res, next) => {
   try {

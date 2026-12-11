@@ -1,5 +1,5 @@
 
-import prisma from "../../config/database.js";
+import prisma from "../config/database.js";
 
 const findOwnedEvent = async (organizationId, eventId) => {
   const event = await prisma.event.findFirst({

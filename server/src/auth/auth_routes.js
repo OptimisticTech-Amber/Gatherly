@@ -6,7 +6,8 @@ import {
   login,
   refresh,
   logout,
-  getCurrentOrganization
+  getCurrentOrganization,
+  updateCurrentOrganization,
 } from "./auth_controller.js";
 import { Authenticate } from "../middleware/authenticate_middleware.js";
 
@@ -16,6 +17,7 @@ router.post("/register", register);
 router.post("/login", login);
 router.post("/refresh", refresh);
 router.post("/logout", logout);
-router.get("/me", Authenticate, getCurrentOrganization)
+router.get("/me", Authenticate, getCurrentOrganization);
+router.patch("/me", Authenticate, updateCurrentOrganization);
 
 export default router;

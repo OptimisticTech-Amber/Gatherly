@@ -173,10 +173,17 @@ export async function publishEvent(organizationId, eventId) {
         throw error;
     }
 
-    if (!event.landingPage || event.tickets.length === 0) {
-        const error = new Error(
-            "Create a landing page and at least one ticket category before publishing"
-        );
+    const missingRequirements = [];
+    if (!event.landingPage) {
+        missingRequirements.push("a landing page");
+    }
+    if (event.tickets.length === 0) {
+        missingRequirements.push("at least one ticket category");
+    }
+
+    if (missingRequirements.length > 0) {
+        const requirements = missingRequirements.join(" and ");
+        const error = new Error(`Create ${requirements} before publishing`);
         error.statusCode = 400;
         throw error;
     }

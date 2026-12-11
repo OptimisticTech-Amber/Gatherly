@@ -1,5 +1,5 @@
-import { getPublicEvent } from "./public-event.service.js";
-import { publicEventSlugSchema } from "./public-event.validation.js";
+import { getPublicEvent as fetchPublicEvent } from "./public_event_services.js";
+import { publicEventSlugSchema } from "./public_event_validation.js";
 
 export const getPublicEvent = async (req, res) => {
   const validation = publicEventSlugSchema.safeParse(req.params);
@@ -11,7 +11,7 @@ export const getPublicEvent = async (req, res) => {
     });
   }
 
-  const event = await getPublicEvent(validation.data.slug);
+  const event = await fetchPublicEvent(validation.data.slug);
 
   return res.status(200).json({
     success: true,

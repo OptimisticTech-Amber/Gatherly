@@ -1,4 +1,4 @@
-import prisma from "../config/database";
+import prisma from "../config/database.js";
 
 // get the landing page only the event belongs to the this oragnization
 // we will use this function in multiple functions to ensure that the landing page belongs to the organization

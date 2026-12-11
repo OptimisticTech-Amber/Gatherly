@@ -50,7 +50,7 @@ export const updateSectionSchema = z
     message: "At least one field to update must be provided",
   });
 
-export const renderSectionSchema = z
+export const reorderSectionsSchema = z
   .object({
     sections: z
       .array(

@@ -2,7 +2,7 @@
 import {
   getDashboardOverview,
   getEventAnalytics,
-} from "./dashboard.service.js";
+} from "./dashboard_services.js";
 
 import { z } from "zod";
 

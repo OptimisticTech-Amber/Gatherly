@@ -9,7 +9,7 @@ import {
   createFieldSchema,
   updateFieldSchema,
   reorderFieldsSchema,
-} from "./registration_field.validation.js";
+} from "./registeration_field_validation.js";
 
 export const getFieldsController = async (req, res) => {
   const fields = await getFields(

@@ -1,6 +1,6 @@
 
-import cloudinary from "../../config/cloudinary.js";
-import prisma from "../../config/database.js";
+import cloudinary from "../config/cloudinary.js";
+import prisma from "../config/database.js";
 
 const createError = (message, statusCode = 400) => {
   const error = new Error(message);

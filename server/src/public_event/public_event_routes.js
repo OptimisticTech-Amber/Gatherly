@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getPublicEvent } from "./public-event.controller.js";
+import { getPublicEvent } from "./public_event_controller.js";
 
 const router = Router();
 

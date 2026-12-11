@@ -1,11 +1,11 @@
-import prisma from "../../config/database.js";
-import * as registrationService from "./registration.service.js";
+import prisma from "../config/database.js";
+import * as registrationService from "./registeration_services.js";
 
 import {
     createRegistrationSchema,
   registrationListSchema,
   registrationParamsSchema,
-} from "./registration.validation.js";
+} from "./registeration_validation.js";
 
 export async function createRegistration(req, res) {
   const validation = createRegistrationSchema.safeParse(req.body);

@@ -5,7 +5,7 @@ import  {getTicketsController,
     deleteTicketController
 } from "./ticket_category_controller.js";
 
-import Authenticate from "../../middleware/authenticate.js";
+import { Authenticate } from "../middleware/authenticate_middleware.js";
 const router = Router();
 
 router.use(Authenticate);

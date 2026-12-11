@@ -4,9 +4,14 @@ import {
   loginOrganization,
   refreshSession,
   logoutSession,
+  updateOrganizationProfile,
 } from "./auth.services.js";
 
-import { registerSchema, loginSchema } from "./auth_validation.js";
+import {
+  registerSchema,
+  loginSchema,
+  updateOrganizationSchema,
+} from "./auth_validation.js";
 
 const baseCookieOptions = {
   httpOnly: true,
@@ -178,4 +183,39 @@ export async function getCurrentOrganization(req, res) {
       organization,
     },
   });
+}
+
+export async function updateCurrentOrganization(req, res) {
+  const validation = updateOrganizationSchema.safeParse(req.body);
+
+  if (!validation.success) {
+    return res.status(400).json({
+      success: false,
+      errors: validation.error.flatten(),
+    });
+  }
+
+  if (Object.keys(validation.data).length === 0) {
+    return res.status(400).json({
+      success: false,
+      message: "Provide at least one field to update",
+    });
+  }
+
+  try {
+    const organization = await updateOrganizationProfile(
+      req.user.organizationId,
+      validation.data,
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Organization profile updated successfully",
+      data: {
+        organization,
+      },
+    });
+  } catch (error) {
+    return handleAuthError(res, error);
+  }
 }

@@ -1,4 +1,4 @@
-import prisma from "../../config/database.js";
+import prisma from "../config/database.js";
 
 export const getPublicEvent = async (slug) => {
   const event = await prisma.event.findFirst({
